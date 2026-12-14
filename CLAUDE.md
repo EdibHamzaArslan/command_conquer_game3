@@ -11,3 +11,13 @@ Default five-role vocabulary (`needs-triage`, `needs-info`, `ready-for-agent`, `
 ### Domain docs
 
 Single-context: one `GLOSSARY.md` and `docs/adr/` at the repo root. See `docs/agents/domain.md`.
+
+## Running tests
+
+```
+godot --headless --import && godot --headless -s addons/gut/gut_cmdln.gd -gexit
+```
+
+Exits non-zero when any test fails. Caveat: a test script with a parse error is skipped ("Nothing was run") and still exits 0, so read the output, not just the exit code. Tests live in `test/` in files named `test_*.gd` (config in `.gutconfig.json`).
+
+Test addon: GUT 9.7.1, vendored in `addons/gut/`. Its release notes only mention Godot 4.7 compatibility (no explicit 4.8 statement), so 4.8 support was confirmed by running the suite headless on Godot 4.8.stable, including after `rm -rf .godot`.
