@@ -12,3 +12,9 @@
 - [ ] Ctrl+1–9 assigns control groups; 1–9 selects that group
 - [ ] Minimap shows Blue, Red, and cache dots plus the camera's view area; left-click on the minimap moves the camera
 - [ ] HUD shows Supply and units / 60 at all times
+
+## Notes from M1/01
+
+- `CameraRig` uses local `position`. That is correct only while its parent has an identity transform, as `Game` does now.
+- The rig doesn't expose its `Camera3D`; use `get_viewport().get_camera_3d()` for the view-area outline.
+- The minimap's `jump_to` relies on the rig clamping to the map bounds. `Game` applies them via `set_bounds(map.get_bounds())` and a test pins that.

@@ -116,15 +116,16 @@
 
 **Files:**
 - Create: `scripts/core/side.gd`, `scripts/map/skirmish_map.gd`, `tools/generate_skirmish_map.gd`, `scenes/map/skirmish_map.tscn` (generated output, committed)
+  - Note: the `Side` class (`scripts/core/side.gd`, `class_name Side`) was renamed to `PlayerSide` (`player_side.gd`, ruling R6) because `Side` shadows a Godot global enum.
 - Test: `test/integration/test_skirmish_map.gd`
 - Modify: `CLAUDE.md` (add a one-line "Regenerating the map" command)
 
 **Interfaces:**
 - Consumes: TEST_CMD (Task 1).
-- Produces: `class_name Side`, containing `enum Id { BLUE, RED }`.
+- Produces: `class_name PlayerSide`, containing `enum Id { BLUE, RED }`.
 - Produces: `class_name SkirmishMap extends Node3D`:
   - `func get_bounds() -> Rect2` returns `Rect2(-128, -128, 256, 256)`
-  - `func get_base_position(side: Side.Id) -> Vector3` reads `Marker3D` nodes
+  - `func get_base_position(side: PlayerSide.Id) -> Vector3` reads `Marker3D` nodes
   - `func get_crossing_positions() -> Array[Vector3]` reads the 3 crossing `Marker3D` nodes
   - `func get_navigation_map() -> RID` returns the region's navigation map
   - group `map_obstacle`: every obstacle's `NavigationObstacle3D` is in this group
@@ -150,10 +151,11 @@
   - `test_mirror_symmetric`: `|path_length(blue→origin) − path_length(red→origin)| < 1.0`.
   - `test_base_areas_clear`: points at distance 20 from each base, in 8 directions, are on the nav mesh (closest-point distance < 0.5).
 - [ ] **Step 2: Run TEST_CMD.** Expect FAIL, because the scene doesn't exist yet.
-- [ ] **Step 3: Implement `Side`, `SkirmishMap` and the generator `tools/generate_skirmish_map.gd`** (`extends SceneTree`, quits when done).
+- [ ] **Step 3: Implement `PlayerSide`, `SkirmishMap` and the generator `tools/generate_skirmish_map.gd`** (`extends SceneTree`, quits when done).
   - **Scene structure:** the generator builds a `SkirmishMap` root holding:
     - a `NavigationRegion3D` with ground (a 256 × 256 `PlaneMesh`)
     - obstacles, each a `NavigationObstacle3D` with `affect_navigation_mesh = true` and `carve_navigation_mesh = true`
+    - Superseded during execution by ruling R4: carve_navigation_mesh = false so agent_radius erosion applies; see the code and CLAUDE.md.
     - visuals, base and crossing markers, a `DirectionalLight3D` and a `WorldEnvironment`
   - **`NavigationMesh` settings:**
     - `geometry_parsed_geometry_type = MESH_INSTANCES`
@@ -174,14 +176,14 @@
 - Test: `test/integration/test_game_scene.gd`
 
 **Interfaces:**
-- Consumes: `SkirmishMap.get_bounds()`, `SkirmishMap.get_base_position(Side.Id.BLUE)` (Task 3); `CameraRig.set_bounds()`, `CameraRig.jump_to()`, `CameraRig.get_focus_point()` (Task 2).
+- Consumes: `SkirmishMap.get_bounds()`, `SkirmishMap.get_base_position(PlayerSide.Id.BLUE)` (Task 3); `CameraRig.set_bounds()`, `CameraRig.jump_to()`, `CameraRig.get_focus_point()` (Task 2).
 - Produces: `game.tscn` (root `Node3D` with script `game.gd`, children `SkirmishMap` and `CameraRig` instances). Later tickets add HUD, selection and units here.
 
 - [ ] **Step 1: Write the failing test `test/integration/test_game_scene.gd`.**
   - `test_camera_starts_over_blue_base`: instance `game.tscn`, `add_child_autofree`, `await wait_frames(1)`. Find the camera rig among the children by type, not by name, and assert `get_focus_point() == Vector3(-96, 0, 96)`.
   - `test_main_scene_is_game`: `ProjectSettings.get_setting("application/run/main_scene") == "res://scenes/game.tscn"`.
 - [ ] **Step 2: Run TEST_CMD.** Expect FAIL.
-- [ ] **Step 3: Implement `game.gd` and `game.tscn`.** In `_ready`, call `camera.set_bounds(map.get_bounds())`, then `camera.jump_to(map.get_base_position(Side.Id.BLUE))`. Set the main scene in `project.godot`.
+- [ ] **Step 3: Implement `game.gd` and `game.tscn`.** In `_ready`, call `camera.set_bounds(map.get_bounds())`, then `camera.jump_to(map.get_base_position(PlayerSide.Id.BLUE))`. Set the main scene in `project.godot`.
 - [ ] **Step 4: Run TEST_CMD.** Expect everything to pass.
 - [ ] **Step 5: Smoke-launch the game.** Run `godot --headless --quit-after 120 2>&1 | tee /tmp/launch.log`. Expect exit 0 and no `ERROR`/`SCRIPT ERROR` lines in the log.
 - [ ] **Step 6: Commit.** `git commit -m "feat: game scene loads skirmish map with camera over Blue base"`

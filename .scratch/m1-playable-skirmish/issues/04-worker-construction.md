@@ -15,3 +15,10 @@
 - [ ] Navigation updates when a building is placed, so units path around it
 - [ ] Placement validation and tech-tree prerequisites are rules classes outside scenes, with unit tests
 - [ ] All 5 building definitions exist as `.tres` data
+
+## Notes from M1/01
+
+- Building obstacles must be `NavigationObstacle3D` nodes with `affect_navigation_mesh = true` and `carve_navigation_mesh = false` (as the map's obstacles are), placed under the map's `NavigationRegion3D` and added to group `nav_source`. The region uses `SOURCE_GEOMETRY_GROUPS_EXPLICIT`, so a re-bake ignores anything outside that group.
+- Add `SkirmishMap` methods for this (for example `add_navigation_obstacle(node)` and an async `rebake_navigation()`) rather than reaching into `NavigationRegion3D/Obstacles`, so nothing outside the map knows its layout.
+- The bake parses RenderingServer meshes at runtime and logs a warning (seen in the generator log). Consider colliders or cached source geometry, and bake asynchronously (256 x 256 map).
+- Rock obstacle footprints (14 x 14, plus 1.5 agent-radius erosion) are larger than the rock visuals, so units stop short of visible rock.
