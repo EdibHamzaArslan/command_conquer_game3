@@ -93,8 +93,8 @@ func _distance_to_nearest_crossing(p: Vector3) -> float:
 
 func test_reports_layout() -> void:
 	assert_eq(map.get_bounds(), Rect2(-128, -128, 256, 256))
-	var blue := map.get_base_position(Side.Id.BLUE)
-	var red := map.get_base_position(Side.Id.RED)
+	var blue := map.get_base_position(PlayerSide.Id.BLUE)
+	var red := map.get_base_position(PlayerSide.Id.RED)
 	assert_eq(blue, Vector3(-96, 0, 96))
 	assert_eq(red, _mirror(blue))
 	var crossings := map.get_crossing_positions()
@@ -104,8 +104,8 @@ func test_reports_layout() -> void:
 
 
 func test_bases_connected() -> void:
-	var blue := map.get_base_position(Side.Id.BLUE)
-	var red := map.get_base_position(Side.Id.RED)
+	var blue := map.get_base_position(PlayerSide.Id.BLUE)
+	var red := map.get_base_position(PlayerSide.Id.RED)
 	assert_true(_reaches(_path(blue, red), red), "path from Blue base reaches Red base")
 
 
@@ -119,8 +119,8 @@ func test_obstacles_not_walkable() -> void:
 
 
 func test_paths_cross_river_only_at_crossings() -> void:
-	var blue := map.get_base_position(Side.Id.BLUE)
-	var red := map.get_base_position(Side.Id.RED)
+	var blue := map.get_base_position(PlayerSide.Id.BLUE)
+	var red := map.get_base_position(PlayerSide.Id.RED)
 	var direct := _path(blue, red)
 	assert_true(_reaches(direct, red), "Blue base reaches Red base")
 	for p in _river_axis_crossings(direct):
@@ -159,8 +159,8 @@ func test_river_blocks_between_crossings() -> void:
 
 
 func test_mirror_symmetric() -> void:
-	var blue := map.get_base_position(Side.Id.BLUE)
-	var red := map.get_base_position(Side.Id.RED)
+	var blue := map.get_base_position(PlayerSide.Id.BLUE)
+	var red := map.get_base_position(PlayerSide.Id.RED)
 	var blue_path := _path(blue, Vector3.ZERO)
 	var red_path := _path(red, Vector3.ZERO)
 	assert_true(_reaches(blue_path, Vector3.ZERO), "Blue base reaches the map centre")
@@ -171,7 +171,7 @@ func test_mirror_symmetric() -> void:
 
 
 func test_base_areas_clear() -> void:
-	for side in [Side.Id.BLUE, Side.Id.RED]:
+	for side in [PlayerSide.Id.BLUE, PlayerSide.Id.RED]:
 		var base := map.get_base_position(side)
 		for i in 8:
 			var angle := i * TAU / 8.0

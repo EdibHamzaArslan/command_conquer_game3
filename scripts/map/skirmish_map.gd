@@ -20,11 +20,11 @@ func get_bounds() -> Rect2:
 	return BOUNDS
 
 
-func get_base_position(side: Side.Id) -> Vector3:
+func get_base_position(side: PlayerSide.Id) -> Vector3:
 	match side:
-		Side.Id.BLUE:
+		PlayerSide.Id.BLUE:
 			return _blue_base.global_position
-		Side.Id.RED:
+		PlayerSide.Id.RED:
 			return _red_base.global_position
 	push_error("SkirmishMap: unknown side %s" % side)
 	return Vector3.ZERO

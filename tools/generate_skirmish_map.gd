@@ -6,9 +6,10 @@ extends SceneTree
 ##
 ##   godot --headless --import && godot --headless -s tools/generate_skirmish_map.gd
 ##
-## Run the import first on a fresh checkout: without the global class cache
-## in .godot/, `Side` resolves to the engine's built-in Side enum and the map
-## script fails to parse. The generator refuses to write the scene then.
+## Run the import first on a fresh checkout: `-s` scripts don't build the
+## global class cache in .godot/, so class_name types such as PlayerSide are
+## unresolved and the map script fails to parse. The generator refuses to
+## write the scene then.
 ##
 ## Deterministic: no randomness, and every sub-resource gets a fixed scene
 ## unique ID so regenerating produces the same file.

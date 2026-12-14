@@ -30,4 +30,4 @@ Test addon: GUT 9.7.1, vendored in `addons/gut/`. Its release notes only mention
 godot --headless --import && godot --headless -s tools/generate_skirmish_map.gd
 ```
 
-This rebuilds the scene and re-bakes its navigation mesh. Output is byte-identical for an unchanged layout, so `git diff` shows only real layout changes. The import step is needed on a fresh checkout so that the `Side` class resolves.
+This rebuilds the scene and re-bakes its navigation mesh. Output is byte-identical for an unchanged layout, so `git diff` shows only real layout changes. The import step is needed on a fresh checkout: it builds the global class cache in `.godot/`, without which `class_name` types (e.g. `PlayerSide`) don't resolve in `-s` scripts and the generator exits 1 without writing.
