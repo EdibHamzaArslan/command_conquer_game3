@@ -21,3 +21,13 @@ tools/run_tests.sh
 Wraps `godot --headless --import && godot --headless -s addons/gut/gut_cmdln.gd -gexit`. Exits non-zero on any test failure, on a godot error, on a test script that fails to load/parse, or when no tests ran (GUT alone exits 0 in the last two cases; GUT 9.7.1 has no option to change that, so the wrapper checks the output). Tests live in `test/` in files named `test_*.gd` (config in `.gutconfig.json`).
 
 Test addon: GUT 9.7.1, vendored in `addons/gut/`. Its release notes only mention Godot 4.7 compatibility (no explicit 4.8 statement), so 4.8 support was confirmed by running the suite headless on Godot 4.8.stable, including after `rm -rf .godot`.
+
+## Regenerating the skirmish map
+
+`scenes/map/skirmish_map.tscn` is generated output. Don't hand-edit it: change the layout in `tools/generate_skirmish_map.gd`, then run
+
+```
+godot --headless --import && godot --headless -s tools/generate_skirmish_map.gd
+```
+
+This rebuilds the scene and re-bakes its navigation mesh. Output is byte-identical for an unchanged layout, so `git diff` shows only real layout changes. The import step is needed on a fresh checkout so that the `Side` class resolves.

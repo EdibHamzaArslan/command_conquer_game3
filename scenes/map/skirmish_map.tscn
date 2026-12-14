@@ -1,0 +1,379 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/map/skirmish_map.gd" id="1_r7l71"]
+
+[sub_resource type="NavigationMesh" id="navmesh"]
+vertices = PackedVector3Array(-61.25, 0.5, -74.75, -61, 0.5, -74, -48.5, 0.5, -74, -48.5, 0.5, -87.25, -47.25, 0.5, -88.5, -45.25, 0.5, -88.5, -45.25, 0.5, -126.5, -113, 0.5, -126.5, -34.75, 0.5, -88.5, -34.75, 0.5, -126.5, 22.75, 0.5, -108.5, 24.75, 0.5, -108.5, 24.75, 0.5, -126.5, 21.5, 0.5, -107.25, -32.5, 0.5, -88.25, 21.75, 0.5, -92.5, 35.25, 0.5, -108.5, 35.25, 0.5, -126.5, 108.5, 0.5, -37.25, 108.5, 0.5, -35.25, 126.5, 0.5, -35.25, 37.25, 0.5, -108.5, 107.25, 0.5, -38.5, 126.5, 0.5, -126.5, 38.5, 0.5, -107.25, 28.5, 0.5, -57.25, 28.25, 0.5, -42.5, 42.5, 0.5, -28.25, 57.25, 0.5, -28.5, 38.25, 0.5, -92.25, 37.25, 0.5, -91.5, 25, 0.5, -91.5, 25, 0.5, -58.5, 27.25, 0.5, -58.5, 58.5, 0.5, -27.25, 58.5, 0.5, -25, 91.5, 0.5, -25, 91.5, 0.5, -37.25, 92.25, 0.5, -38.25, -74, 0.5, -48.5, -74, 0.5, -61, -74.75, 0.5, -61.25, -87.25, 0.5, -48.5, -126.5, 0.5, -45.25, -88.5, 0.5, -45.25, -88.5, 0.5, -47.25, -126.5, 0.5, -113, -31.75, 0.5, -87.5, 22.5, 0.5, -91.75, -31.75, 0.5, -72.5, 12.5, 0.5, -58.25, -53.25, 0.5, -66.75, -50.5, 0.5, -64, -47.5, 0.5, -71.75, -48.5, 0.5, -72.75, -54.75, 0.5, -66.75, -61.25, 0.5, -73.25, -73, 0.5, -61.25, -66.75, 0.5, -55, -32.75, 0.5, -71.5, -11.5, 0.5, -25, 11.75, 0.5, -42.5, 11.5, 0.5, -57.25, -71.75, 0.5, -47.5, -64, 0.5, -50.5, -66.75, 0.5, -53.25, -72.75, 0.5, -48.5, -71.5, 0.5, -32.75, -57.25, 0.5, 11.5, -42.5, 0.5, 11.75, -24.75, 0.5, -11.25, -72.5, 0.5, -31.75, -58.25, 0.5, 12.5, -126.5, 0.5, -34.75, -88.5, 0.5, -34.75, 2.75, 0.5, -10.75, 2.75, 0.5, -9.25, 9.25, 0.5, -2.75, 10.75, 0.5, -2.75, 12.75, 0.5, -41.5, 41.5, 0.5, -27.25, 27.25, 0.5, -41.5, 41.5, 0.5, -12.75, 24.75, 0.5, 11.25, 42.5, 0.5, -11.75, 108.5, 0.5, -24.75, 126.5, 0.5, -24.75, -126.5, 0.5, 24.75, -108.5, 0.5, 24.75, -108.5, 0.5, 22.75, -107.25, 0.5, 21.5, -88.25, 0.5, -32.5, -92.5, 0.5, 21.75, -91.75, 0.5, 22.5, -87.5, 0.5, -31.75, -91.5, 0.5, 25, -58.5, 0.5, 25, 91.75, 0.5, -22.5, 58.25, 0.5, -12.5, 72.5, 0.5, 31.75, 87.5, 0.5, 31.75, 108.5, 0.5, -22.75, 107.25, 0.5, -21.5, 88.25, 0.5, 32.5, 88.5, 0.5, 34.75, 126.5, 0.5, 34.75, 92.5, 0.5, -21.75, 64, 0.5, 50.5, 71.75, 0.5, 47.5, 71.5, 0.5, 32.75, 57.25, 0.5, -11.5, -2.75, 0.5, 10.75, -2.75, 0.5, 9.25, -9.25, 0.5, 2.75, -10.75, 0.5, 2.75, -12.75, 0.5, 41.5, -11.75, 0.5, 42.5, 11.5, 0.5, 25, -41.5, 0.5, 27.25, -42.5, 0.5, 28.25, -28.25, 0.5, 42.5, -27.25, 0.5, 41.5, -41.5, 0.5, 12.75, -126.5, 0.5, 35.25, -108.5, 0.5, 35.25, -35.25, 0.5, 126.5, -35.25, 0.5, 108.5, -37.25, 0.5, 108.5, -108.5, 0.5, 37.25, -38.5, 0.5, 107.25, -107.25, 0.5, 38.5, -126.5, 0.5, 126.5, -28.5, 0.5, 57.25, -57.25, 0.5, 28.5, -38.25, 0.5, 92.25, -37.25, 0.5, 91.5, -25, 0.5, 91.5, -25, 0.5, 58.5, -27.25, 0.5, 58.5, -58.5, 0.5, 27.25, -91.5, 0.5, 37.25, -92.25, 0.5, 38.25, 32.75, 0.5, 71.5, 47.5, 0.5, 71.75, 50.5, 0.5, 64, -11.5, 0.5, 57.25, -12.5, 0.5, 58.25, 31.75, 0.5, 72.5, 88.5, 0.5, 45.25, 126.5, 0.5, 45.25, 74, 0.5, 48.5, 74, 0.5, 61, 74.75, 0.5, 61.25, 87.25, 0.5, 48.5, 88.5, 0.5, 47.25, 126.5, 0.5, 113, 66.75, 0.5, 53.25, 72.75, 0.5, 48.5, 66.75, 0.5, 54.75, 73.25, 0.5, 61.25, 55, 0.5, 66.75, 61.25, 0.5, 73, -22.5, 0.5, 91.75, 31.75, 0.5, 87.5, 53.25, 0.5, 66.75, 48.5, 0.5, 72.75, 48.5, 0.5, 74, 61, 0.5, 74, 61.25, 0.5, 74.75, 48.5, 0.5, 87.25, 47.25, 0.5, 88.5, 45.25, 0.5, 88.5, 45.25, 0.5, 126.5, 113, 0.5, 126.5, -21.75, 0.5, 92.5, 32.5, 0.5, 88.25, -22.75, 0.5, 108.5, -24.75, 0.5, 108.5, -24.75, 0.5, 126.5, -21.5, 0.5, 107.25, 34.75, 0.5, 126.5, 34.75, 0.5, 88.5)
+polygons = [PackedInt32Array(1, 0, 2), PackedInt32Array(2, 0, 3), PackedInt32Array(6, 5, 4), PackedInt32Array(3, 0, 4), PackedInt32Array(4, 0, 6), PackedInt32Array(6, 0, 7), PackedInt32Array(6, 9, 5), PackedInt32Array(5, 9, 8), PackedInt32Array(12, 11, 10), PackedInt32Array(10, 13, 12), PackedInt32Array(12, 13, 9), PackedInt32Array(9, 13, 14), PackedInt32Array(9, 14, 8), PackedInt32Array(13, 15, 14), PackedInt32Array(12, 17, 11), PackedInt32Array(11, 17, 16), PackedInt32Array(20, 19, 18), PackedInt32Array(21, 16, 17), PackedInt32Array(18, 22, 20), PackedInt32Array(20, 22, 23), PackedInt32Array(24, 21, 17), PackedInt32Array(26, 25, 27), PackedInt32Array(27, 25, 28), PackedInt32Array(28, 25, 30), PackedInt32Array(28, 30, 29), PackedInt32Array(33, 32, 31), PackedInt32Array(36, 35, 34), PackedInt32Array(33, 31, 25), PackedInt32Array(25, 31, 30), PackedInt32Array(34, 28, 36), PackedInt32Array(36, 28, 37), PackedInt32Array(37, 28, 38), PackedInt32Array(38, 28, 29), PackedInt32Array(38, 29, 24), PackedInt32Array(38, 24, 22), PackedInt32Array(22, 24, 17), PackedInt32Array(22, 17, 23), PackedInt32Array(40, 39, 41), PackedInt32Array(41, 39, 42), PackedInt32Array(45, 44, 43), PackedInt32Array(42, 45, 41), PackedInt32Array(41, 45, 43), PackedInt32Array(41, 43, 46), PackedInt32Array(14, 15, 47), PackedInt32Array(47, 15, 48), PackedInt32Array(31, 32, 48), PackedInt32Array(48, 32, 50), PackedInt32Array(48, 50, 49), PackedInt32Array(48, 49, 47), PackedInt32Array(54, 53, 51), PackedInt32Array(51, 53, 52), PackedInt32Array(54, 51, 2), PackedInt32Array(2, 51, 55), PackedInt32Array(2, 55, 56), PackedInt32Array(2, 56, 1), PackedInt32Array(57, 56, 58), PackedInt32Array(58, 56, 55), PackedInt32Array(53, 59, 52), PackedInt32Array(52, 59, 60), PackedInt32Array(60, 59, 61), PackedInt32Array(61, 59, 62), PackedInt32Array(59, 49, 62), PackedInt32Array(62, 49, 50), PackedInt32Array(66, 65, 63), PackedInt32Array(63, 65, 64), PackedInt32Array(66, 39, 65), PackedInt32Array(65, 39, 58), PackedInt32Array(58, 39, 57), PackedInt32Array(57, 39, 40), PackedInt32Array(63, 64, 67), PackedInt32Array(67, 64, 70), PackedInt32Array(67, 70, 69), PackedInt32Array(67, 69, 68), PackedInt32Array(67, 68, 71), PackedInt32Array(71, 68, 72), PackedInt32Array(43, 44, 73), PackedInt32Array(73, 44, 74), PackedInt32Array(76, 75, 77), PackedInt32Array(77, 75, 78), PackedInt32Array(61, 79, 60), PackedInt32Array(60, 79, 75), PackedInt32Array(81, 26, 80), PackedInt32Array(80, 26, 27), PackedInt32Array(80, 82, 81), PackedInt32Array(81, 82, 79), PackedInt32Array(79, 82, 78), PackedInt32Array(79, 78, 75), PackedInt32Array(84, 83, 82), PackedInt32Array(82, 83, 78), PackedInt32Array(19, 20, 85), PackedInt32Array(85, 20, 86), PackedInt32Array(89, 88, 87), PackedInt32Array(89, 87, 90), PackedInt32Array(90, 87, 73), PackedInt32Array(90, 73, 91), PackedInt32Array(91, 73, 74), PackedInt32Array(91, 92, 90), PackedInt32Array(91, 94, 92), PackedInt32Array(92, 94, 93), PackedInt32Array(95, 93, 96), PackedInt32Array(96, 93, 72), PackedInt32Array(72, 93, 71), PackedInt32Array(71, 93, 94), PackedInt32Array(36, 97, 35), PackedInt32Array(35, 97, 98), PackedInt32Array(98, 97, 99), PackedInt32Array(99, 97, 100), PackedInt32Array(101, 85, 86), PackedInt32Array(101, 86, 102), PackedInt32Array(102, 86, 105), PackedInt32Array(102, 105, 103), PackedInt32Array(103, 105, 104), PackedInt32Array(103, 106, 102), PackedInt32Array(97, 106, 100), PackedInt32Array(100, 106, 103), PackedInt32Array(108, 107, 109), PackedInt32Array(109, 107, 83), PackedInt32Array(109, 83, 84), PackedInt32Array(109, 84, 110), PackedInt32Array(109, 110, 99), PackedInt32Array(99, 110, 98), PackedInt32Array(112, 111, 113), PackedInt32Array(113, 111, 114), PackedInt32Array(116, 115, 117), PackedInt32Array(117, 115, 111), PackedInt32Array(121, 120, 118), PackedInt32Array(118, 120, 119), PackedInt32Array(118, 122, 121), PackedInt32Array(121, 122, 115), PackedInt32Array(115, 122, 114), PackedInt32Array(115, 114, 111), PackedInt32Array(69, 70, 122), PackedInt32Array(122, 70, 114), PackedInt32Array(76, 77, 113), PackedInt32Array(113, 77, 112), PackedInt32Array(87, 88, 123), PackedInt32Array(123, 88, 124), PackedInt32Array(127, 126, 125), PackedInt32Array(123, 124, 128), PackedInt32Array(129, 127, 125), PackedInt32Array(128, 130, 123), PackedInt32Array(123, 130, 131), PackedInt32Array(120, 132, 119), PackedInt32Array(119, 132, 133), PackedInt32Array(133, 132, 135), PackedInt32Array(133, 135, 134), PackedInt32Array(138, 137, 136), PackedInt32Array(95, 96, 139), PackedInt32Array(138, 136, 132), PackedInt32Array(132, 136, 135), PackedInt32Array(139, 133, 95), PackedInt32Array(95, 133, 140), PackedInt32Array(141, 129, 130), PackedInt32Array(130, 129, 125), PackedInt32Array(130, 125, 131), PackedInt32Array(140, 133, 141), PackedInt32Array(141, 133, 134), PackedInt32Array(141, 134, 129), PackedInt32Array(143, 142, 144), PackedInt32Array(144, 142, 117), PackedInt32Array(117, 142, 116), PackedInt32Array(116, 142, 145), PackedInt32Array(142, 147, 145), PackedInt32Array(145, 147, 146), PackedInt32Array(104, 105, 148), PackedInt32Array(148, 105, 149), PackedInt32Array(151, 150, 152), PackedInt32Array(152, 150, 153), PackedInt32Array(154, 148, 149), PackedInt32Array(153, 154, 152), PackedInt32Array(152, 154, 149), PackedInt32Array(152, 149, 155), PackedInt32Array(157, 156, 108), PackedInt32Array(108, 156, 107), PackedInt32Array(157, 150, 156), PackedInt32Array(156, 150, 158), PackedInt32Array(158, 150, 159), PackedInt32Array(159, 150, 151), PackedInt32Array(160, 158, 161), PackedInt32Array(161, 158, 159), PackedInt32Array(136, 137, 162), PackedInt32Array(162, 137, 146), PackedInt32Array(162, 146, 147), PackedInt32Array(162, 147, 163), PackedInt32Array(165, 143, 164), PackedInt32Array(164, 143, 144), PackedInt32Array(165, 164, 166), PackedInt32Array(166, 164, 160), PackedInt32Array(166, 160, 161), PackedInt32Array(166, 161, 167), PackedInt32Array(167, 168, 166), PackedInt32Array(166, 168, 169), PackedInt32Array(172, 171, 170), PackedInt32Array(169, 168, 170), PackedInt32Array(170, 168, 172), PackedInt32Array(172, 168, 173), PackedInt32Array(162, 163, 174), PackedInt32Array(174, 163, 175), PackedInt32Array(178, 177, 176), PackedInt32Array(176, 179, 178), PackedInt32Array(178, 179, 180), PackedInt32Array(180, 179, 175), PackedInt32Array(180, 175, 181), PackedInt32Array(179, 174, 175), PackedInt32Array(181, 171, 180), PackedInt32Array(180, 171, 172), PackedInt32Array(126, 177, 125), PackedInt32Array(125, 177, 178)]
+geometry_parsed_geometry_type = 0
+geometry_source_geometry_mode = 2
+geometry_source_group_name = &"nav_source"
+agent_height = 2.0
+agent_radius = 1.5
+
+[sub_resource type="StandardMaterial3D" id="mat_ground"]
+albedo_color = Color(0.36, 0.47, 0.3, 1)
+roughness = 0.9
+
+[sub_resource type="PlaneMesh" id="mesh_ground"]
+material = SubResource("mat_ground")
+size = Vector2(256, 256)
+
+[sub_resource type="StandardMaterial3D" id="mat_rock"]
+albedo_color = Color(0.5, 0.5, 0.5, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="mesh_rock_large"]
+material = SubResource("mat_rock")
+size = Vector3(8, 5, 8)
+
+[sub_resource type="CylinderMesh" id="mesh_rock_pillar"]
+material = SubResource("mat_rock")
+top_radius = 2.5
+bottom_radius = 3.0
+height = 6.0
+
+[sub_resource type="BoxMesh" id="mesh_rock_small"]
+material = SubResource("mat_rock")
+size = Vector3(4, 3, 4)
+
+[sub_resource type="StandardMaterial3D" id="mat_river"]
+albedo_color = Color(0.22, 0.42, 0.72, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="mesh_river_1"]
+material = SubResource("mat_river")
+size = Vector3(84.50967, 0.1, 16)
+
+[sub_resource type="BoxMesh" id="mesh_river_2"]
+material = SubResource("mat_river")
+size = Vector3(78.50967, 0.1, 16)
+
+[sub_resource type="BoxMesh" id="mesh_river_3"]
+material = SubResource("mat_river")
+size = Vector3(78.50967, 0.1, 16)
+
+[sub_resource type="BoxMesh" id="mesh_river_4"]
+material = SubResource("mat_river")
+size = Vector3(84.50967, 0.1, 16)
+
+[sub_resource type="StandardMaterial3D" id="mat_crossing"]
+albedo_color = Color(0.76, 0.66, 0.45, 1)
+roughness = 0.9
+
+[sub_resource type="BoxMesh" id="mesh_crossing"]
+material = SubResource("mat_crossing")
+size = Vector3(12, 0.12, 20)
+
+[sub_resource type="Environment" id="environment"]
+background_mode = 1
+background_color = Color(0.62, 0.72, 0.8, 1)
+ambient_light_source = 2
+ambient_light_color = Color(0.75, 0.78, 0.82, 1)
+ambient_light_energy = 0.6
+
+[node name="SkirmishMap" type="Node3D" unique_id=937591873]
+script = ExtResource("1_r7l71")
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="." unique_id=1011620441]
+navigation_mesh = SubResource("navmesh")
+
+[node name="Ground" type="MeshInstance3D" parent="NavigationRegion3D" unique_id=564659741 groups=["nav_source"]]
+mesh = SubResource("mesh_ground")
+
+[node name="Obstacles" type="Node3D" parent="NavigationRegion3D" unique_id=958298821]
+
+[node name="RockBlue1" type="NavigationObstacle3D" parent="NavigationRegion3D/Obstacles" unique_id=841885430 groups=["map_obstacle", "nav_source"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -100, 0, 30)
+height = 6.0
+vertices = PackedVector3Array(-7, 0, -7, 7, 0, -7, 7, 0, 7, -7, 0, 7)
+affect_navigation_mesh = true
+
+[node name="Part1" type="MeshInstance3D" parent="NavigationRegion3D/Obstacles/RockBlue1" unique_id=743917985]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 2.5, -1)
+mesh = SubResource("mesh_rock_large")
+
+[node name="Part2" type="MeshInstance3D" parent="NavigationRegion3D/Obstacles/RockBlue1" unique_id=887146877]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 3, 3)
+mesh = SubResource("mesh_rock_pillar")
+
+[node name="Part3" type="MeshInstance3D" parent="NavigationRegion3D/Obstacles/RockBlue1" unique_id=707606910]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 1.5, -4)
+mesh = SubResource("mesh_rock_small")
+
+[node name="RockRed1" type="NavigationObstacle3D" parent="NavigationRegion3D/Obstacles" unique_id=28104292 groups=["map_obstacle", "nav_source"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 30, 0, -100)
+height = 6.0
+vertices = PackedVector3Array(-7, 0, -7, 7, 0, -7, 7, 0, 7, -7, 0, 7)
+affect_navigation_mesh = true
+
+[node name="Part1" type="MeshInstance3D" parent="NavigationRegion3D/Obstacles/RockRed1" unique_id=1873755405]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 2.5, -2)
+mesh = SubResource("mesh_rock_large")
+
+[node name="Part2" type="MeshInstance3D" parent="NavigationRegion3D/Obstacles/RockRed1" unique_id=2131526199]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 3, 3)
+mesh = SubResource("mesh_rock_pillar")
+
+[node name="Part3" type="MeshInstance3D" parent="NavigationRegion3D/Obstacles/RockRed1" unique_id=380956922]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 1.5, 2)
+mesh = SubResource("mesh_rock_small")
+
+[node name="RockBlue2" type="NavigationObstacle3D" parent="NavigationRegion3D/Obstacles" unique_id=747676845 groups=["map_obstacle", "nav_source"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -30, 0, 100)
+height = 6.0
+vertices = PackedVector3Array(-7, 0, -7, 7, 0, -7, 7, 0, 7, -7, 0, 7)
+affect_navigation_mesh = true
+
+[node name="Part1" type="MeshInstance3D" parent="NavigationRegion3D/Obstacles/RockBlue2" unique_id=1790757493]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 2.5, -2)
+mesh = SubResource("mesh_rock_large")
+
+[node name="Part2" type="MeshInstance3D" parent="NavigationRegion3D/Obstacles/RockBlue2" unique_id=926937719]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 3, 3)
+mesh = SubResource("mesh_rock_pillar")
+
+[node name="Part3" type="MeshInstance3D" parent="NavigationRegion3D/Obstacles/RockBlue2" unique_id=816178077]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 1.5, 2)
+mesh = SubResource("mesh_rock_small")
+
+[node name="RockRed2" type="NavigationObstacle3D" parent="NavigationRegion3D/Obstacles" unique_id=1971075107 groups=["map_obstacle", "nav_source"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 100, 0, -30)
+height = 6.0
+vertices = PackedVector3Array(-7, 0, -7, 7, 0, -7, 7, 0, 7, -7, 0, 7)
+affect_navigation_mesh = true
+
+[node name="Part1" type="MeshInstance3D" parent="NavigationRegion3D/Obstacles/RockRed2" unique_id=1548874987]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 2.5, 1)
+mesh = SubResource("mesh_rock_large")
+
+[node name="Part2" type="MeshInstance3D" parent="NavigationRegion3D/Obstacles/RockRed2" unique_id=55203518]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 3, -3)
+mesh = SubResource("mesh_rock_pillar")
+
+[node name="Part3" type="MeshInstance3D" parent="NavigationRegion3D/Obstacles/RockRed2" unique_id=234898980]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 1.5, 4)
+mesh = SubResource("mesh_rock_small")
+
+[node name="RockBlue3" type="NavigationObstacle3D" parent="NavigationRegion3D/Obstacles" unique_id=939217151 groups=["map_obstacle", "nav_source"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -50, 0, 20)
+height = 6.0
+vertices = PackedVector3Array(-7, 0, -7, 7, 0, -7, 7, 0, 7, -7, 0, 7)
+affect_navigation_mesh = true
+
+[node name="Part1" type="MeshInstance3D" parent="NavigationRegion3D/Obstacles/RockBlue3" unique_id=1620455215]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 2.5, 1)
+mesh = SubResource("mesh_rock_large")
+
+[node name="Part2" type="MeshInstance3D" parent="NavigationRegion3D/Obstacles/RockBlue3" unique_id=1087999811]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 3, -3)
+mesh = SubResource("mesh_rock_pillar")
+
+[node name="Part3" type="MeshInstance3D" parent="NavigationRegion3D/Obstacles/RockBlue3" unique_id=495098586]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 1.5, 4)
+mesh = SubResource("mesh_rock_small")
+
+[node name="RockRed3" type="NavigationObstacle3D" parent="NavigationRegion3D/Obstacles" unique_id=1548912795 groups=["map_obstacle", "nav_source"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 20, 0, -50)
+height = 6.0
+vertices = PackedVector3Array(-7, 0, -7, 7, 0, -7, 7, 0, 7, -7, 0, 7)
+affect_navigation_mesh = true
+
+[node name="Part1" type="MeshInstance3D" parent="NavigationRegion3D/Obstacles/RockRed3" unique_id=135385976]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 2.5, 2)
+mesh = SubResource("mesh_rock_large")
+
+[node name="Part2" type="MeshInstance3D" parent="NavigationRegion3D/Obstacles/RockRed3" unique_id=1740686158]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 3, -3)
+mesh = SubResource("mesh_rock_pillar")
+
+[node name="Part3" type="MeshInstance3D" parent="NavigationRegion3D/Obstacles/RockRed3" unique_id=2122439322]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 1.5, -2)
+mesh = SubResource("mesh_rock_small")
+
+[node name="RockBlue4" type="NavigationObstacle3D" parent="NavigationRegion3D/Obstacles" unique_id=755511778 groups=["map_obstacle", "nav_source"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -20, 0, 50)
+height = 6.0
+vertices = PackedVector3Array(-7, 0, -7, 7, 0, -7, 7, 0, 7, -7, 0, 7)
+affect_navigation_mesh = true
+
+[node name="Part1" type="MeshInstance3D" parent="NavigationRegion3D/Obstacles/RockBlue4" unique_id=1035754742]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 2.5, 2)
+mesh = SubResource("mesh_rock_large")
+
+[node name="Part2" type="MeshInstance3D" parent="NavigationRegion3D/Obstacles/RockBlue4" unique_id=915181426]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 3, -3)
+mesh = SubResource("mesh_rock_pillar")
+
+[node name="Part3" type="MeshInstance3D" parent="NavigationRegion3D/Obstacles/RockBlue4" unique_id=1560848104]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 1.5, -2)
+mesh = SubResource("mesh_rock_small")
+
+[node name="RockRed4" type="NavigationObstacle3D" parent="NavigationRegion3D/Obstacles" unique_id=625800916 groups=["map_obstacle", "nav_source"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 50, 0, -20)
+height = 6.0
+vertices = PackedVector3Array(-7, 0, -7, 7, 0, -7, 7, 0, 7, -7, 0, 7)
+affect_navigation_mesh = true
+
+[node name="Part1" type="MeshInstance3D" parent="NavigationRegion3D/Obstacles/RockRed4" unique_id=629824851]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 2.5, -1)
+mesh = SubResource("mesh_rock_large")
+
+[node name="Part2" type="MeshInstance3D" parent="NavigationRegion3D/Obstacles/RockRed4" unique_id=2111690887]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 3, 3)
+mesh = SubResource("mesh_rock_pillar")
+
+[node name="Part3" type="MeshInstance3D" parent="NavigationRegion3D/Obstacles/RockRed4" unique_id=636726058]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 1.5, -4)
+mesh = SubResource("mesh_rock_small")
+
+[node name="RockBlue5" type="NavigationObstacle3D" parent="NavigationRegion3D/Obstacles" unique_id=306727908 groups=["map_obstacle", "nav_source"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -80, 0, -40)
+height = 6.0
+vertices = PackedVector3Array(-7, 0, -7, 7, 0, -7, 7, 0, 7, -7, 0, 7)
+affect_navigation_mesh = true
+
+[node name="Part1" type="MeshInstance3D" parent="NavigationRegion3D/Obstacles/RockBlue5" unique_id=1157885013]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 2.5, -1)
+mesh = SubResource("mesh_rock_large")
+
+[node name="Part2" type="MeshInstance3D" parent="NavigationRegion3D/Obstacles/RockBlue5" unique_id=904333410]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 3, 3)
+mesh = SubResource("mesh_rock_pillar")
+
+[node name="Part3" type="MeshInstance3D" parent="NavigationRegion3D/Obstacles/RockBlue5" unique_id=479893323]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 1.5, -4)
+mesh = SubResource("mesh_rock_small")
+
+[node name="RockRed5" type="NavigationObstacle3D" parent="NavigationRegion3D/Obstacles" unique_id=1413839299 groups=["map_obstacle", "nav_source"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -40, 0, -80)
+height = 6.0
+vertices = PackedVector3Array(-7, 0, -7, 7, 0, -7, 7, 0, 7, -7, 0, 7)
+affect_navigation_mesh = true
+
+[node name="Part1" type="MeshInstance3D" parent="NavigationRegion3D/Obstacles/RockRed5" unique_id=296862365]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 2.5, -2)
+mesh = SubResource("mesh_rock_large")
+
+[node name="Part2" type="MeshInstance3D" parent="NavigationRegion3D/Obstacles/RockRed5" unique_id=818745648]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 3, 3)
+mesh = SubResource("mesh_rock_pillar")
+
+[node name="Part3" type="MeshInstance3D" parent="NavigationRegion3D/Obstacles/RockRed5" unique_id=1131333523]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -4, 1.5, 2)
+mesh = SubResource("mesh_rock_small")
+
+[node name="RockBlue6" type="NavigationObstacle3D" parent="NavigationRegion3D/Obstacles" unique_id=922580748 groups=["map_obstacle", "nav_source"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 40, 0, 80)
+height = 6.0
+vertices = PackedVector3Array(-7, 0, -7, 7, 0, -7, 7, 0, 7, -7, 0, 7)
+affect_navigation_mesh = true
+
+[node name="Part1" type="MeshInstance3D" parent="NavigationRegion3D/Obstacles/RockBlue6" unique_id=1416964174]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 2.5, -2)
+mesh = SubResource("mesh_rock_large")
+
+[node name="Part2" type="MeshInstance3D" parent="NavigationRegion3D/Obstacles/RockBlue6" unique_id=278217527]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -3, 3, 3)
+mesh = SubResource("mesh_rock_pillar")
+
+[node name="Part3" type="MeshInstance3D" parent="NavigationRegion3D/Obstacles/RockBlue6" unique_id=2069388584]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 1.5, 2)
+mesh = SubResource("mesh_rock_small")
+
+[node name="RockRed6" type="NavigationObstacle3D" parent="NavigationRegion3D/Obstacles" unique_id=331774805 groups=["map_obstacle", "nav_source"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 80, 0, 40)
+height = 6.0
+vertices = PackedVector3Array(-7, 0, -7, 7, 0, -7, 7, 0, 7, -7, 0, 7)
+affect_navigation_mesh = true
+
+[node name="Part1" type="MeshInstance3D" parent="NavigationRegion3D/Obstacles/RockRed6" unique_id=1747762525]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2, 2.5, 1)
+mesh = SubResource("mesh_rock_large")
+
+[node name="Part2" type="MeshInstance3D" parent="NavigationRegion3D/Obstacles/RockRed6" unique_id=1243923142]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 3, -3)
+mesh = SubResource("mesh_rock_pillar")
+
+[node name="Part3" type="MeshInstance3D" parent="NavigationRegion3D/Obstacles/RockRed6" unique_id=1010695055]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2, 1.5, 4)
+mesh = SubResource("mesh_rock_small")
+
+[node name="River1" type="NavigationObstacle3D" parent="NavigationRegion3D/Obstacles" unique_id=739780252 groups=["map_obstacle", "nav_source"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -103.77817, 0, -103.77817)
+height = 2.0
+vertices = PackedVector3Array(-41.192387, 0, -29.87868, 29.87868, 0, 41.192387, 41.192387, 0, 29.87868, -29.87868, 0, -41.192387)
+affect_navigation_mesh = true
+
+[node name="Water" type="MeshInstance3D" parent="NavigationRegion3D/Obstacles/River1" unique_id=988875248]
+transform = Transform3D(0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, 0.70710677, 5.6568527, 0.05, 5.6568527)
+mesh = SubResource("mesh_river_1")
+
+[node name="River2" type="NavigationObstacle3D" parent="NavigationRegion3D/Obstacles" unique_id=102482237 groups=["map_obstacle", "nav_source"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -31.999998, 0, -31.999998)
+height = 2.0
+vertices = PackedVector3Array(-33.41421, 0, -22.100504, 22.100504, 0, 33.41421, 33.41421, 0, 22.100504, -22.100504, 0, -33.41421)
+affect_navigation_mesh = true
+
+[node name="Water" type="MeshInstance3D" parent="NavigationRegion3D/Obstacles/River2" unique_id=1259733387]
+transform = Transform3D(0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, 0.70710677, 0, 0.05, 0)
+mesh = SubResource("mesh_river_2")
+
+[node name="River3" type="NavigationObstacle3D" parent="NavigationRegion3D/Obstacles" unique_id=1279041741 groups=["map_obstacle", "nav_source"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 31.999998, 0, 31.999998)
+height = 2.0
+vertices = PackedVector3Array(-33.41421, 0, -22.100504, 22.100504, 0, 33.41421, 33.41421, 0, 22.100504, -22.100504, 0, -33.41421)
+affect_navigation_mesh = true
+
+[node name="Water" type="MeshInstance3D" parent="NavigationRegion3D/Obstacles/River3" unique_id=785888698]
+transform = Transform3D(0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, 0.70710677, 0, 0.05, 0)
+mesh = SubResource("mesh_river_3")
+
+[node name="River4" type="NavigationObstacle3D" parent="NavigationRegion3D/Obstacles" unique_id=1168270611 groups=["map_obstacle", "nav_source"]]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 103.77817, 0, 103.77817)
+height = 2.0
+vertices = PackedVector3Array(-41.192387, 0, -29.87868, 29.87868, 0, 41.192387, 41.192387, 0, 29.87868, -29.87868, 0, -41.192387)
+affect_navigation_mesh = true
+
+[node name="Water" type="MeshInstance3D" parent="NavigationRegion3D/Obstacles/River4" unique_id=2037641300]
+transform = Transform3D(0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, 0.70710677, -5.6568527, 0.05, -5.6568527)
+mesh = SubResource("mesh_river_4")
+
+[node name="Crossings" type="Node3D" parent="." unique_id=816985601]
+
+[node name="Crossing1" type="MeshInstance3D" parent="Crossings" unique_id=1089820213]
+transform = Transform3D(0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, 0.70710677, -64, 0.06, -64)
+mesh = SubResource("mesh_crossing")
+
+[node name="Crossing2" type="MeshInstance3D" parent="Crossings" unique_id=1805059182]
+transform = Transform3D(0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, 0.70710677, 0, 0.06, 0)
+mesh = SubResource("mesh_crossing")
+
+[node name="Crossing3" type="MeshInstance3D" parent="Crossings" unique_id=575087234]
+transform = Transform3D(0.70710677, 0, -0.70710677, 0, 1, 0, 0.70710677, 0, 0.70710677, 64, 0.06, 64)
+mesh = SubResource("mesh_crossing")
+
+[node name="Markers" type="Node3D" parent="." unique_id=660133962]
+
+[node name="BlueBase" type="Marker3D" parent="Markers" unique_id=1115184296]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -96, 0, 96)
+
+[node name="RedBase" type="Marker3D" parent="Markers" unique_id=328658685]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 96, 0, -96)
+
+[node name="Crossings" type="Node3D" parent="Markers" unique_id=575046323]
+
+[node name="Crossing1" type="Marker3D" parent="Markers/Crossings" unique_id=575262043]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -64, 0, -64)
+
+[node name="Crossing2" type="Marker3D" parent="Markers/Crossings" unique_id=220474129]
+
+[node name="Crossing3" type="Marker3D" parent="Markers/Crossings" unique_id=1262725619]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 64, 0, 64)
+
+[node name="Sun" type="DirectionalLight3D" parent="." unique_id=135871335]
+transform = Transform3D(0.81915206, 0.46984634, -0.32898995, 0, 0.57357645, 0.81915206, 0.57357645, -0.6710101, 0.46984634, 0, 0, 0)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=653596858]
+environment = SubResource("environment")
