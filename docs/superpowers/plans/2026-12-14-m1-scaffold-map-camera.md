@@ -116,6 +116,7 @@
 
 **Files:**
 - Create: `scripts/core/side.gd`, `scripts/map/skirmish_map.gd`, `tools/generate_skirmish_map.gd`, `scenes/map/skirmish_map.tscn` (generated output, committed)
+  - Note: the `Side` class (`scripts/core/side.gd`, `class_name Side`) was renamed to `PlayerSide` (`player_side.gd`, ruling R6) because `Side` shadows a Godot global enum.
 - Test: `test/integration/test_skirmish_map.gd`
 - Modify: `CLAUDE.md` (add a one-line "Regenerating the map" command)
 
@@ -154,6 +155,7 @@
   - **Scene structure:** the generator builds a `SkirmishMap` root holding:
     - a `NavigationRegion3D` with ground (a 256 × 256 `PlaneMesh`)
     - obstacles, each a `NavigationObstacle3D` with `affect_navigation_mesh = true` and `carve_navigation_mesh = true`
+    - Superseded during execution by ruling R4: carve_navigation_mesh = false so agent_radius erosion applies; see the code and CLAUDE.md.
     - visuals, base and crossing markers, a `DirectionalLight3D` and a `WorldEnvironment`
   - **`NavigationMesh` settings:**
     - `geometry_parsed_geometry_type = MESH_INSTANCES`

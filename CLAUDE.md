@@ -20,6 +20,8 @@ tools/run_tests.sh
 
 Wraps `godot --headless --import && godot --headless -s addons/gut/gut_cmdln.gd -gexit`. Exits non-zero on any test failure, on a godot error, on a test script that fails to load/parse, or when no tests ran (GUT alone exits 0 in the last two cases; GUT 9.7.1 has no option to change that, so the wrapper checks the output). Tests live in `test/` in files named `test_*.gd` (config in `.gutconfig.json`).
 
+Extra arguments pass through to GUT, so `tools/run_tests.sh -gselect=test_camera_rig.gd` runs one file and keeps the parse-error guard. The wrapper uses `godot` from PATH; set `GODOT=/path/to/godot` to override (the spec pins Godot 4.8 at `~/.local/bin/godot`).
+
 Test addon: GUT 9.7.1, vendored in `addons/gut/`. Its release notes only mention Godot 4.7 compatibility (no explicit 4.8 statement), so 4.8 support was confirmed by running the suite headless on Godot 4.8.stable, including after `rm -rf .godot`.
 
 ## Regenerating the skirmish map
